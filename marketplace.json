@@ -1,0 +1,6 @@
+{
+  "$schema": "./schemas/marketplace.schema.json",
+  "slug": "placeholder-marketplace",
+  "version": "0.1.0",
+  "plugins": []
+}
