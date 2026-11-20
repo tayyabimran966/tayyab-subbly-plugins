@@ -1,6 +1,6 @@
-# subbly-plugin-examples
+# tayyab-subbly-plugins
 
-Example Subbly marketplace plugins. Each lives in `plugins/<slug>/` and is listed in `marketplace.json`.
+A Subbly Builder plugin marketplace. Each plugin lives in `plugins/<slug>/` and is listed in `marketplace.json`.
 
 Before you touch anything under `plugins/` or `marketplace.json`, install the `plugin-creator` skill, then invoke it:
 

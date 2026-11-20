@@ -1,6 +1,15 @@
 {
   "$schema": "./schemas/marketplace.schema.json",
-  "slug": "placeholder-marketplace",
+  "slug": "tayyab-plugins",
   "version": "0.1.0",
-  "plugins": []
+  "plugins": [
+    {
+      "slug": "tayyab-klaviyo",
+      "published": false,
+      "source": {
+        "type": "local",
+        "path": "plugins/tayyab-klaviyo"
+      }
+    }
+  ]
 }

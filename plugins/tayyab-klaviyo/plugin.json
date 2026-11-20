@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tayyab-klaviyo",
+  "description": "Connect the shop's site to Klaviyo: load Klaviyo's onsite script, add signup forms that subscribe visitors to a Klaviyo list, and track Viewed Product, Added to Cart and Started Checkout. Connects with your Klaviyo account via OAuth.",
+  "keywords": [
+    "klaviyo",
+    "email",
+    "signup-form",
+    "newsletter",
+    "tracking"
+  ],
+  "extensions": {
+    "co.subbly.builder": {
+      "displayName": "Klaviyo",
+      "image": "cover.webp",
+      "setup": true,
+      "fields": [
+        {
+          "key": "SITE_ID",
+          "label": "Public API key (Site ID)",
+          "description": "Your 6-character Klaviyo public API key, also called Site ID. In Klaviyo, click your account name (bottom left), then Settings, then API keys. Never paste a private key (pk_...) here.",
+          "type": "text",
+          "required": true,
+          "public": true,
+          "pattern": "[A-Za-z0-9]{6}"
+        }
+      ],
+      "connectors": {
+        "klaviyo": {
+          "auth": "oauth",
+          "tools": [
+            "get_account_details",
+            "get_lists",
+            "get_list",
+            "create_list",
+            "get_profiles_for_list",
+            "get_profiles",
+            "get_profile",
+            "get_forms",
+            "get_form",
+            "get_form_version",
+            "get_metrics",
+            "get_events"
+          ]
+        }
+      }
+    }
+  }
+}

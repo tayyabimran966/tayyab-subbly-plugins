@@ -1,10 +1,12 @@
-# Subbly plugin marketplace
+# tayyab-subbly-plugins
 
 A marketplace of plugins for Subbly Builder, the AI agent inside a Subbly shop's project. `marketplace.json` lists every plugin by slug; each plugin lives in `plugins/<slug>/` and follows the [Agent Plugins 1.0.0](https://agent-plugins.org) standard, with everything Subbly-specific under `extensions["co.subbly.builder"]` and `co.subbly.builder/`.
 
 ## Plugins
 
-None yet.
+| Plugin | What it does |
+| --- | --- |
+| `plugins/tayyab-klaviyo` | Klaviyo: OAuth connector to Klaviyo's MCP server, a setup chat that loads the onsite script, signup forms and onsite event tracking. |
 
 ## Work on a plugin
 
