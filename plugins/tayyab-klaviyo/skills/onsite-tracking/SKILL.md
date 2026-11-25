@@ -30,7 +30,7 @@ Build each payload from the project's own product and cart data, in the shapes i
 
 1. **Viewed Product**: in a client component on the product page, call `klaviyoTrack('Viewed Product', item)` once per product ID per page view. Guard it with a ref, because development mode runs effects twice. Add a `klaviyoTrackViewedItem(item)` helper to the module, built like the other helpers around `window.klaviyo.trackViewedItem`, and call it beside the event; it feeds Klaviyo's recently viewed product feed.
 2. **Added to Cart**: in the add-to-cart action, after the cart update succeeds, call `klaviyoTrack('Added to Cart', payload)` with the item just added and the whole cart as it now stands.
-3. **Started Checkout**: at the checkout start, call `klaviyoTrack('Started Checkout', payload)` once per start.
+3. **Started Checkout**: at the checkout start, call `klaviyoTrack('Started Checkout', payload)` once per start. Opening a cart drawer or the cart page is not a checkout start.
 
 Done when each event name appears in exactly one call in the project and the project type-checks.
 
@@ -78,5 +78,7 @@ Each element of `Items`: `ProductID`, `SKU`, `ProductName`, `Quantity`, `ItemPri
 - Klaviyo records onsite events for identified visitors. A visitor who has given no email on this browser produces nothing you can look up, so the test always starts with the signup.
 - An ad blocker blocks `static.klaviyo.com` and every event with it.
 - Events from the preview land in the live Klaviyo account. Tell the user the test events stay on the test profile.
+- Abandoned cart and browse abandonment flows are built in Klaviyo and trigger on Added to Cart, Started Checkout and Viewed Product. They need no list and no custom event: when the user asks to save abandoned carts, these three events are the answer, and the flow is set up in Klaviyo.
+- A list subscription records marketing consent. Subscribe a visitor only from a form where they chose to subscribe; tracking code identifies and tracks, and never subscribes.
 - Order events such as Placed Order are sent from a server with a private key. They are outside this plugin; say so when the user asks for them.
 - When the project gates marketing scripts behind a cookie consent banner, the events follow the same gate as the onsite script.

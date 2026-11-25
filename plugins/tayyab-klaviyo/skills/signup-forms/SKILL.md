@@ -42,6 +42,7 @@ Done when an embed form's element exists in exactly one place in the project, or
 
 1. Build a client component from the project's own form components: an email input with `type="email"` and `required`, a submit button, and visible idle, submitting, success and error states. Add a hidden honeypot input and drop any submission that fills it.
 2. Under the field, put one line of consent text saying the visitor agrees to receive marketing email. Ask the user for their wording, and link the privacy policy when the site has one.
+   Headline and body copy state only what the user confirms: a discount, a gift or a subscriber count appears only when the user names it and it exists in the shop. Without one, the copy says what subscribers receive.
 3. On submit, send the subscription request in Reference from the browser. On status 202, show the success state and call `klaviyoIdentify({ email })` so later events attach to this visitor. On any other status, show the error state and log the status.
 4. Render nothing when `KLAVIYO_PUBLIC_KEY` is empty.
 
